@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Ludo — Partnership Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>Modern Ludo</h1>
+      <p class="subtitle">Custom Partnership & Classic 4-Player Edition</p>
+    </header>
+
+    <!-- Setup Panel -->
+    <section id="setup-panel" class="card">
+      <h2>Game Setup</h2>
+      <div class="mode-toggle">
+        <button id="btn-mode-4p" class="mode-btn active" onclick="selectMode('4p')">4-Player Classic</button>
+        <button id="btn-mode-2p" class="mode-btn" onclick="selectMode('2p')">2-Player Partnership</button>
+      </div>
+
+      <div id="partnership-config" class="hidden">
+        <p class="hint">Assign 2 houses to Player 1. Player 2 automatically gets the remaining 2 houses.</p>
+        <div class="partner-grid">
+          <div class="player-box">
+            <h3>Player 1 Houses</h3>
+            <div class="house-checks">
+              <label class="chip red"><input type="checkbox" value="red" checked onchange="syncPartners(this)"> Red</label>
+              <label class="chip green"><input type="checkbox" value="green" onchange="syncPartners(this)"> Green</label>
+              <label class="chip yellow"><input type="checkbox" value="yellow" checked onchange="syncPartners(this)"> Yellow</label>
+              <label class="chip blue"><input type="checkbox" value="blue" onchange="syncPartners(this)"> Blue</label>
+            </div>
+          </div>
+          <div class="player-box">
+            <h3>Player 2 Houses</h3>
+            <div id="p2-houses" class="house-badges"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="primary-btn" onclick="startGame()">Start Game</button>
+    </section>
+
+    <!-- Game Panel -->
+    <main id="game-panel" class="game-layout hidden">
+      <div class="board-wrapper">
+        <div id="ludo-board" class="board"></div>
+      </div>
+
+      <aside class="sidebar card">
+        <div class="turn-card">
+          <span class="label">Current Turn</span>
+          <div id="turn-indicator" class="turn-badge red">RED</div>
+          <div id="turn-owner" class="owner-text">Player 1</div>
+        </div>
+
+        <div class="dice-area">
+          <div id="dice" class="dice" onclick="rollDice()">🎲</div>
+          <button id="roll-btn" class="primary-btn" onclick="rollDice()">Roll Dice</button>
+          <p id="status-msg" class="status-msg">Roll the dice to begin!</p>
+        </div>
+
+        <div class="score-area">
+          <h3>Progress</h3>
+          <ul id="progress-list"></ul>
+        </div>
+
+        <button class="secondary-btn" onclick="resetToSetup()">New Setup</button>
+      </aside>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
